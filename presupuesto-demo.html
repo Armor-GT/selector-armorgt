@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Petición de presupuesto · demo de integración</title>
+  <meta name="theme-color" content="#e2e4df">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- INTEGRACIÓN: estilos de la capa del personalizador -->
+  <link rel="stylesheet" href="integracion/agt-personalizador.css">
+  <style>
+    /* Simula el paso "Tu presupuesto" de armorgt.es. Solo es una maqueta:
+       en la web real se usa el carrito/presupuesto que ya exista. */
+    :root {
+      --bone: #e2e4df; --paper: #f3f1ea; --char: #191b14; --muted: #5d6153;
+      --olive: #4b5320; --olive-2: #64752e; --lime: #8ea34a; --line: rgba(25,27,20,.12);
+      --cond: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; --sans: 'Inter', system-ui, sans-serif;
+      --ease: cubic-bezier(.22,.8,.2,1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bone); color: var(--char); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .bg i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; }
+    .bg i:first-child { width: 44vw; height: 44vw; left: -10vw; top: 30vh; background: #c9d39a; }
+    .bg i:last-child { width: 36vw; height: 36vw; right: -8vw; top: -8vh; background: #f0d2b8; }
+    header { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 3vw, 40px); border-bottom: 1px solid rgba(255,255,255,.5); }
+    .brand { font: 800 17px/.9 var(--cond); display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+    .brand b { color: var(--olive-2); }
+    .demo-note { font: 600 10.5px/1 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--line); padding: 8px 12px; border-radius: 99px; }
+    main { max-width: 980px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 32px) 80px; }
+    .eyebrow { margin: 0 0 12px; font: 600 11.5px/1 var(--cond); letter-spacing: .28em; text-transform: uppercase; color: var(--lime); }
+    h1 { margin: 0 0 10px; font: 800 clamp(38px, 5vw, 60px)/.92 var(--cond); text-transform: uppercase; }
+    .lead { margin: 0 0 28px; color: var(--muted); max-width: 60ch; }
+    .card { padding: 8px 20px; border-radius: 22px; border: 1px solid #ffffffc7; background: linear-gradient(160deg, #ffffff9e 0%, #ffffff29 38%, #fff0 66%), #ffffff57;
+      box-shadow: inset 0 1px 0 #fffffff2, 0 28px 50px -28px #14160f61; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+    .row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .row:last-child { border-bottom: 0; }
+    .thumb { width: 72px; height: 72px; border-radius: 14px; background: #6e6c69 center 58% / cover; }
+    .name { font: 800 20px/1 var(--cond); text-transform: uppercase; }
+    .meta { margin-top: 6px; font: 600 11px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .custom { display: none; align-items: center; gap: 8px; margin-top: 10px; font: 600 13px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+    .custom.is-on { display: flex; flex-wrap: wrap; }
+    .custom i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+    .custom code { font: 600 11px/1 var(--cond); letter-spacing: .14em; color: var(--olive-2); }
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid var(--line); background: rgba(255,255,255,.45); cursor: pointer;
+      font: 600 12.5px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: inherit; }
+    .btn:hover { border-color: var(--olive); color: var(--olive); }
+    .btn--solid { background: var(--olive); color: var(--paper); border-color: var(--olive); height: 54px; padding: 0 30px; }
+    .btn--solid:hover { background: var(--char); color: var(--paper); border-color: var(--char); }
+    .dots { display: flex; }
+    .dots i { width: 12px; height: 12px; margin-left: -4px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--paper); }
+    .foot { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-top: 24px; }
+    .foot p { margin: 0; font-size: 13px; color: var(--muted); max-width: 52ch; }
+    pre { margin: 24px 0 0; padding: 16px; border-radius: 14px; background: var(--char); color: #d9dccf; font-size: 12px; overflow: auto; display: none; }
+    pre.is-on { display: block; }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 56px minmax(0, 1fr); }
+      .thumb { width: 56px; height: 56px; }
+      .row .btn { grid-column: 1 / -1; justify-content: center; }
+      .demo-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<header>
+  <a class="brand" href="https://armorgt.es/">ARMOR<b>GT</b></a>
+  <span class="demo-note">Demo · petición de presupuesto</span>
+</header>
+
+<main>
+  <p class="eyebrow">Tu presupuesto</p>
+  <h1>Revisa tu selección</h1>
+  <p class="lead">Puedes personalizar el tapizado y el color de la estructura de cada máquina antes de enviar la petición.</p>
+
+  <!-- Cada máquina del presupuesto lleva su botón "Personalizar".
+       data-* = lo que se pasa al personalizador (ver docs/INTEGRACION.md). -->
+  <div class="card" id="lista">
+    <div class="row" data-id="remo-guiado" data-modelo="Remo guiado" data-ref="AGT-RG">
+      <div class="thumb" style="background-image:url(assets/render/negro--negro.webp)"></div>
+      <div><div class="name">Remo guiado</div><div class="meta">Carga de discos · 1 ud.</div><div class="custom"></div></div>
+      <button class="btn" type="button" data-personalizar><span class="dots"><i style="--c:#76845f"></i><i style="--c:#74303a"></i><i style="--c:#c2b39a"></i></span><span>Personalizar</span></button>
+    </div>
+    <div class="row" data-id="press-inclinado" data-modelo="Press inclinado" data-ref="AGT-PI">
+      <div class="thumb"></div>
+      <div><div class="name">Press inclinado</div><div class="meta">Carga de discos · 2 uds.</div><div class="custom"></div></div>
+      <button class="btn" type="button" data-personalizar><span class="dots"><i style="--c:#76845f"></i><i style="--c:#74303a"></i><i style="--c:#c2b39a"></i></span><span>Personalizar</span></button>
+    </div>
+    <div class="row" data-id="jalon-al-pecho" data-modelo="Jalón al pecho" data-ref="AGT-JP">
+      <div class="thumb"></div>
+      <div><div class="name">Jalón al pecho</div><div class="meta">Carga de discos · 1 ud.</div><div class="custom"></div></div>
+      <button class="btn" type="button" data-personalizar><span class="dots"><i style="--c:#76845f"></i><i style="--c:#74303a"></i><i style="--c:#c2b39a"></i></span><span>Personalizar</span></button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>Sin personalizar, cada máquina se fabrica en el acabado estándar.</p>
+    <button class="btn btn--solid" type="button" id="enviar">Ver datos que se enviarían</button>
+  </div>
+  <pre id="salida"></pre>
+</main>
+
+<!-- INTEGRACIÓN: script del personalizador -->
+<script src="integracion/agt-personalizador.js"></script>
+<script>
+(() => {
+  // Personalizaciones elegidas, por id de máquina. En la web real irían al presupuesto.
+  const elegidas = {};
+
+  document.querySelectorAll('[data-personalizar]').forEach(btn => btn.addEventListener('click', () => {
+    const row = btn.closest('.row');
+    const prev = elegidas[row.dataset.id];
+    AGTPersonalizador.open({
+      modelo: row.dataset.modelo,
+      ref: row.dataset.ref,
+      id: row.dataset.id,
+      tapizado: prev && prev.tapizado.id,     // reabre con lo que ya eligió
+      estructura: prev && prev.estructura.id,
+      from: btn,
+      onAdd(config) {
+        elegidas[config.machine.id] = config;
+        const box = row.querySelector('.custom');
+        box.innerHTML = '';
+        const add = (html) => box.insertAdjacentHTML('beforeend', html);
+        add(`<i style="--c:${config.tapizado.hex}"></i>`);
+        add(`<span></span>`); box.lastChild.textContent = 'Tapizado ' + config.tapizado.name;
+        add(`<i style="--c:${config.estructura.hex}"></i>`);
+        add(`<span></span>`); box.lastChild.textContent = 'Estructura ' + config.estructura.name;
+        add(`<code></code>`); box.lastChild.textContent = config.code;
+        box.classList.add('is-on');
+        btn.querySelector('span:last-child').textContent = 'Editar';
+      },
+    });
+  }));
+
+  document.getElementById('enviar').addEventListener('click', () => {
+    const out = document.getElementById('salida');
+    out.textContent = JSON.stringify(Object.values(elegidas).map(c => ({
+      maquina: c.machine, referencia: c.code, tapizado: c.tapizado.ref + ' ' + c.tapizado.name, estructura: c.estructura.ref + ' ' + c.estructura.name,
+    })), null, 2);
+    out.classList.add('is-on');
+  });
+})();
+</script>
+</body>
+</html>

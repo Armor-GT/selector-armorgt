@@ -1,0 +1,14 @@
+/* ARMOR GT · Personalizador — estilos de la capa para la WEB (lado anfitrión).
+   Todas las clases empiezan por .agtp- para no chocar con los estilos de la web. */
+.agtp-layer {
+  position: fixed; inset: 0; z-index: 2147483000; visibility: hidden; background: #e2e4df;
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  transition: clip-path .9s cubic-bezier(.7, 0, .2, 1), visibility 0s .9s;
+}
+.agtp-layer.is-open {
+  visibility: visible; clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%));
+  transition: clip-path .9s cubic-bezier(.7, 0, .2, 1);
+}
+.agtp-layer iframe { display: block; width: 100%; height: 100%; border: 0; }
+html.agtp-locked, html.agtp-locked body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .agtp-layer, .agtp-layer.is-open { transition: none; } }

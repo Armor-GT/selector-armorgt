@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Configurador · ARMOR GT</title>
+  <meta name="description" content="Personaliza tu máquina ARMOR GT: elige tapizado y estructura y visualízala al instante con renders reales.">
+  <meta name="theme-color" content="#e2e4df">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="configurador.css">
+</head>
+<body>
+
+<!-- Fondo: manchas difuminadas como en armorgt.es -->
+<div class="bg" aria-hidden="true"><i class="bg__a"></i><i class="bg__b"></i><i class="bg__c"></i></div>
+
+<!-- ============ CABECERA (simula la de armorgt.es) ============ -->
+<header class="site-head">
+  <a class="brand" href="https://armorgt.es/" aria-label="ARMOR GT, inicio">
+    <img src="https://armorgt.es/img/emblema.png" alt="" width="34" height="34" onerror="this.remove()">
+    <span class="brand__word">ARMOR<b>GT</b></span>
+  </a>
+  <nav class="site-nav" aria-label="Principal">
+    <a href="https://armorgt.es/">Inicio</a>
+    <a href="https://armorgt.es/productos" aria-current="page">Productos</a>
+    <a href="https://armorgt.es/app">Nuestra app</a>
+    <a href="https://armorgt.es/nosotros">Nosotros</a>
+    <a href="https://armorgt.es/contacto">Contacto</a>
+  </nav>
+  <div class="site-head__end">
+    <button class="quote-pill" type="button" data-action="open-quote" aria-label="Presupuesto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l3 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7z"/><path d="M8.5 11h7M8.5 15h4.5"/></svg>
+      <span>Presupuesto</span><b data-bind="quote-count">0</b>
+    </button>
+    <a class="btn btn--solid btn--sm site-head__cta" href="https://armorgt.es/catalogo">Pide catálogo</a>
+  </div>
+</header>
+
+<main class="cfg" id="configurador">
+
+  <!-- ============ ESCENARIO ============ -->
+  <section class="stage" aria-label="Vista previa de la máquina">
+    <div class="stage__frame">
+      <div class="stage__zoom">
+        <img class="stage__bg" alt="" aria-hidden="true" decoding="async">
+        <div class="stage__fit">
+          <img class="stage__img is-current" alt="" decoding="async">
+          <img class="stage__img" alt="" decoding="async">
+          <canvas class="stage__fx" aria-hidden="true"></canvas>
+          <span class="stage__shine" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="stage__shade" aria-hidden="true"></div>
+
+      <button class="hotspot" type="button" data-part="tapizado" aria-label="Ir a tapizado">
+        <i></i><span>Tapizado</span>
+      </button>
+      <button class="hotspot" type="button" data-part="estructura" aria-label="Ir a estructura">
+        <i></i><span>Estructura</span>
+      </button>
+
+      <div class="stage__top">
+        <nav class="crumbs glass-dark" aria-label="Ruta">
+          <a href="https://armorgt.es/productos/carga-de-discos">Carga de discos</a>
+          <span aria-hidden="true">/</span>
+          <span data-bind="product-short">Remo guiado</span>
+        </nav>
+        <div class="tools glass-dark" role="toolbar" aria-label="Vista">
+          <button type="button" class="tool" data-tool="zoom" aria-pressed="false" title="Ver detalle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
+            <span>Detalle</span>
+          </button>
+          <a class="tool" data-bind="download" href="#" download title="Descargar render">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span class="sr-only">Descargar</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="stage__caption">
+        <p class="eyebrow eyebrow--light"><span data-bind="code">AGT-HSP-T01-E01</span></p>
+        <h2 class="mega" aria-live="polite">
+          <span class="mega__line" data-mega="up">Negro</span>
+          <span class="mega__line mega__line--accent" data-mega="fr">Estructura negra</span>
+        </h2>
+      </div>
+
+      <div class="stage__count" aria-hidden="true">
+        <b data-bind="combo-index">01</b><i></i><span data-bind="combo-total">30</span>
+        <small>combinaciones</small>
+      </div>
+
+      <div class="stage__loader" role="status"><span></span><em>Cargando acabados</em></div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL ============ -->
+  <aside class="panel" aria-label="Opciones de personalización">
+
+    <div class="intro reveal">
+      <p class="eyebrow">Personalización · ARMOR GT Series</p>
+      <h1 class="title">Hazla tuya</h1>
+      <p class="lead">Todas nuestras máquinas se fabrican con el tapizado y el color de estructura que elijas. Para que veas cómo queda, usamos de ejemplo nuestro <strong data-bind="product-name">Remo guiado</strong>: cada combinación es un render real.</p>
+      <p class="target-tag" hidden>Personalizando: <b data-bind="target-name"></b></p>
+      <p class="example-tag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span>Máquina de ejemplo: <b data-bind="product-name">Remo guiado</b> con tres asas para variar el agarre y la zona de la espalda que trabajas.</span>
+      </p>
+    </div>
+
+    <!-- TAPIZADO -->
+    <fieldset class="card reveal" id="grupo-tapizado" data-part="tapizado">
+      <legend class="card__head">
+        <span class="card__title">Tapizado</span>
+        <span class="card__value"><span data-bind="up-name">Negro</span><i data-bind="up-ref">T01</i></span>
+      </legend>
+      <div class="swatches" data-options="tapizado"></div>
+      <p class="card__note">Polipiel técnica de alta resistencia, costura reforzada.</p>
+    </fieldset>
+
+    <!-- ESTRUCTURA -->
+    <fieldset class="card reveal" id="grupo-estructura" data-part="estructura">
+      <legend class="card__head">
+        <span class="card__title">Estructura</span>
+        <span class="card__value"><span data-bind="fr-name">Negro</span><i data-bind="fr-ref">E01</i></span>
+      </legend>
+      <div class="finishes" data-options="estructura"></div>
+      <p class="card__note">Acero estructural con pintura en polvo texturizada.</p>
+    </fieldset>
+
+    <!-- COMBINACIONES -->
+    <section class="card card--flat reveal" aria-labelledby="t-presets">
+      <header class="card__head">
+        <span class="card__title" id="t-presets">Combinaciones</span>
+        <button class="link-btn" type="button" data-action="random">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>
+          Sorpréndeme
+        </button>
+      </header>
+      <div class="presets" data-options="presets"></div>
+    </section>
+
+    <!-- RESUMEN -->
+    <section class="card summary reveal" id="resumen" aria-labelledby="t-summary">
+      <header class="card__head">
+        <span class="card__title" id="t-summary">Tu configuración</span>
+      </header>
+      <dl class="spec">
+        <div><dt>Máquina</dt><dd data-bind="target-name">—</dd></div>
+        <div><dt>Tapizado</dt><dd><i class="dot" data-bind="up-dot"></i><span data-bind="up-name">—</span></dd></div>
+        <div><dt>Estructura</dt><dd><i class="dot" data-bind="fr-dot"></i><span data-bind="fr-name">—</span></dd></div>
+        <div><dt>Referencia</dt><dd class="code" data-bind="code">—</dd></div>
+      </dl>
+      <div class="actions">
+        <button class="btn btn--solid btn--block" type="button" data-action="add">
+          <span>Añadir al presupuesto</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <a class="btn btn--ghost btn--block" data-bind="contact" href="https://armorgt.es/contacto">
+          <span>Solicitar propuesta</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <div class="actions__row">
+          <button class="link-btn" type="button" data-action="share">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+            Copiar enlace
+          </button>
+          <a class="link-btn" data-bind="download" href="#" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Descargar render
+          </a>
+        </div>
+      </div>
+      <p class="fine">Los tonos pueden variar ligeramente según la pantalla.</p>
+    </section>
+  </aside>
+</main>
+
+<!-- Barra fija en móvil -->
+<div class="mbar" aria-hidden="true">
+  <div class="mbar__chips"><i class="dot" data-bind="up-dot"></i><i class="dot dot--tube" data-bind="fr-dot"></i></div>
+  <div class="mbar__txt"><b data-bind="up-name">Negro</b><span>Estructura <span data-bind="fr-name-lc">negra</span></span></div>
+  <button class="btn btn--solid btn--sm" type="button" data-action="add" tabindex="-1">Añadir</button>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- Solo visible cuando se abre incrustado desde una ficha de producto (?embed=1) -->
+<button class="embed-close" type="button" data-action="close" aria-label="Cerrar personalizador">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+
+<script src="configurador.js" defer></script>
+</body>
+</html>
